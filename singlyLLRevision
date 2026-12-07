@@ -1,0 +1,38 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+typedef struct node{
+    int data;
+    struct node* next;
+}node;
+
+node* insertatbeg(node* head){
+    node* temp = malloc(sizeof(node));
+
+    if(head == NULL){
+        head = temp;
+        temp->next = NULL;
+    }
+
+    head->next = temp->next;
+    head = temp;
+    return head;
+}
+
+int main(){
+    struct node* head = NULL;
+    int choice;
+    while(1){
+        printf("Enter choice 1.add at beg\n 2.remove at endn\n 3.insert at pos\n");
+
+        switch(choice){
+            case 1:
+                head = insertatbeg(head);
+                break;
+
+            default:
+                printf("error");
+        }
+    }
+    return 0;
+}
